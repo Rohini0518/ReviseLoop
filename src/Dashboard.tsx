@@ -144,9 +144,9 @@ export default function Dashboard({ user, profile, tempLearnings, lastDbUpdate, 
   };
 
   return (
-    <div className="px-4 py-6 pb-32">
+    <div className="px-4 py-6 pb-10">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-teal-700 dark:text-teal-700">
           👋 Hello, {user ? getFirstName() : 'Guest'}
         </h1>
         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
@@ -214,10 +214,10 @@ export default function Dashboard({ user, profile, tempLearnings, lastDbUpdate, 
         
         <div className="flex flex-col gap-3">
           {loading ? (
-             <div className="py-8 flex justify-center"><Loader2 className="animate-spin text-gray-300 dark:text-gray-600" /></div>
+             <div className="py-8 flex justify-center"><Loader2 className="animate-spin text-gray-300 dark:text-gray-400" /></div>
           ) : upcomingLearnings.length === 0 ? (
              <div className="p-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-dashed border-gray-200 dark:border-gray-700 text-center">
-               <p className="text-gray-500 dark:text-gray-400 text-sm mb-2">Your library is empty.</p>
+               <p className="text-gray-800 dark:text-gray-800 text-sm mb-2">Your library is empty.</p>
                <button onClick={onAddLearning} className="text-teal-600 dark:text-teal-400 font-bold text-sm hover:underline">
                  + Add your first learning
                </button>

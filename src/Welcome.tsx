@@ -17,7 +17,7 @@ function Welcome({ onAddLearning, onSkip, onLogin }: WelcomeProps) {
           <Plus className="w-16 h-16 text-white group-hover:scale-110 transition-transform" />
         </button>
 
-        <div className="mb-12">
+        <div className="mb-10">
           <h1 className="text-3xl font-light text-gray-800 dark:text-white mb-2">
             What did you learn today?
           </h1>
@@ -26,7 +26,7 @@ function Welcome({ onAddLearning, onSkip, onLogin }: WelcomeProps) {
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-2">
           <button
             onClick={onAddLearning}
             className="w-full bg-teal-500 hover:bg-teal-600 text-white font-medium py-4 px-6 rounded-xl shadow-sm hover:shadow transition-all duration-200"

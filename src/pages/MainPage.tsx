@@ -16,6 +16,7 @@ import Terms from "../Terms";
 import Privacy from "../Privacy";
 import Logo from "../assests/reviseLoop-logo.png";
 import LandingPage from "./LandingPage";
+import './landingpage.css';
 
 
 export type FilterType =
@@ -257,10 +258,10 @@ const toggleTheme = () => {
   /* ---------------- MAIN ---------------- */
 
   return (
-    <div className=" bg-gray-50 dark:bg-gray-900 flex flex-col">
+    <div className="App">
 
       {/* ── NAVBAR ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700/50">
+      <nav className="hero-wrap fixed  top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
           {/* Logo */}
@@ -303,8 +304,8 @@ const toggleTheme = () => {
       </nav>
 
       {/* ── MAIN CONTENT ── */}
-      <main className="flex-1 pt-8">
-        <div className="max-w-4xl mx-auto w-full px-4 sm:px-6">
+      <main className="hero-wrap ">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6">
 
           {view === "welcome" && (
             <Welcome
