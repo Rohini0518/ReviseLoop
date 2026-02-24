@@ -1,40 +1,64 @@
-import { useState, useEffect, useRef } from 'react';
-import { useAuth, supabase } from './AuthContext';
-import { Check, LogOut, BookOpen, Activity, ChevronDown, Settings as SettingsIcon, Mail, Plus, Trash2 } from 'lucide-react';
-import AddLearning from './AddLearning';
-import AllLearnings from './AllLearnings';
+import { useState, useEffect, useRef } from "react";
+import { useAuth, supabase } from "./AuthContext";
+import {
+  Check,
+  LogOut,
+  BookOpen,
+  Activity,
+  ChevronDown,
+  Settings as SettingsIcon,
+  Mail,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import AddLearning from "./AddLearning";
+import AllLearnings from "./AllLearnings";
 // import ReviewScreen from './ReviewScreen';
-import KnowledgeHealth from './KnowledgeHealth';
-import Welcome from './Welcome';
-import AuthModal from './AuthModal';
-import ReminderMethodModal from './ReminderMethodModal';
-import Dashboard from './Dashboard';
-import Settings from './Settings';
-import Terms from './Terms';
-import Privacy from './Privacy';
-import Logo from "../src/assests/reviseLoop-logo.png"
-export type FilterType = 'all' | 'fresh' | 'soon' | 'overdue' | 'today' | 'trash';
+import KnowledgeHealth from "./KnowledgeHealth";
+import Welcome from "./Welcome";
+import AuthModal from "./AuthModal";
+import ReminderMethodModal from "./ReminderMethodModal";
+import Dashboard from "./Dashboard";
+import Settings from "./Settings";
+import Terms from "./Terms";
+import Privacy from "./Privacy";
+import Logo from "../src/assests/reviseLoop-logo.png";
+export type FilterType =
+  | "all"
+  | "fresh"
+  | "soon"
+  | "overdue"
+  | "today"
+  | "trash";
 
 function App() {
   const { user, profile, loading, signOut } = useAuth();
 
   const [view, setView] = useState<
-    'welcome' | 'dashboard' | 'add' | 'all-learnings' |
-    'review' | 'knowledge-health' | 'settings' |
-    'terms' | 'privacy'
+    | "welcome"
+    | "dashboard"
+    | "add"
+    | "all-learnings"
+    | "review"
+    | "knowledge-health"
+    | "settings"
+    | "terms"
+    | "privacy"
   >(() => {
     const path = window.location.pathname;
-    if (path === '/terms') return 'terms';
-    if (path === '/privacy') return 'privacy';
-    return 'welcome';
+    if (path === "/terms") return "terms";
+    if (path === "/privacy") return "privacy";
+    return "welcome";
   });
 
-  const [returnView, setReturnView] = useState<'dashboard' | 'all-learnings' | 'knowledge-health'>('dashboard');
+  const [returnView, setReturnView] = useState<
+    "dashboard" | "all-learnings" | "knowledge-health"
+  >("dashboard");
   const [selectedLearning, setSelectedLearning] = useState<any>(null);
   const [learningToEdit, setLearningToEdit] = useState<any>(null);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<FilterType>('all');
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -44,27 +68,30 @@ function App() {
   const [showDuplicateAlert, setShowDuplicateAlert] = useState(false);
   const [duplicateLearning, setDuplicateLearning] = useState<any>(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
-  const [savedTitle, setSavedTitle] = useState('');
-  const [savedContent, setSavedContent] = useState('');
+  const [savedTitle, setSavedTitle] = useState("");
+  const [savedContent, setSavedContent] = useState("");
   const dismissTimerRef = useRef<number>();
 
   /* ---------------- DARK MODE ---------------- */
 
   useEffect(() => {
     const applyTheme = () => {
-      const stored = localStorage.getItem('looprecall_theme');
-      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const stored = localStorage.getItem("looprecall_theme");
+      const systemPrefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
 
-      if (stored === 'dark' || (!stored && systemPrefersDark)) {
-        document.documentElement.classList.add('dark');
+      if (stored === "dark" || (!stored && systemPrefersDark)) {
+        document.documentElement.classList.add("dark");
       } else {
-        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.remove("dark");
       }
     };
 
     applyTheme();
-    window.addEventListener('looprecall_theme_change', applyTheme);
-    return () => window.removeEventListener('looprecall_theme_change', applyTheme);
+    window.addEventListener("looprecall_theme_change", applyTheme);
+    return () =>
+      window.removeEventListener("looprecall_theme_change", applyTheme);
   }, []);
 
   /* ---------------- HEARTBEAT ---------------- */
@@ -72,12 +99,12 @@ function App() {
   useEffect(() => {
     const ringDoorbell = async () => {
       if (!user) return;
-      await supabase.rpc('update_last_active');
+      await supabase.rpc("update_last_active");
     };
 
     if (user) ringDoorbell();
-    window.addEventListener('focus', ringDoorbell);
-    return () => window.removeEventListener('focus', ringDoorbell);
+    window.addEventListener("focus", ringDoorbell);
+    return () => window.removeEventListener("focus", ringDoorbell);
   }, [user]);
 
   /* ---------------- CLEANUP ---------------- */
@@ -90,7 +117,10 @@ function App() {
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(event.target as Node)
+      ) {
         setShowProfileMenu(false);
       }
     }
@@ -101,13 +131,13 @@ function App() {
   /* ---------------- AUTH REDIRECT ---------------- */
 
   useEffect(() => {
-    if (!loading && user && view === 'welcome') {
-      setView('dashboard');
+    if (!loading && user && view === "welcome") {
+      setView("dashboard");
     }
   }, [loading, user]);
 
   const getFirstName = () =>
-    profile?.full_name ? profile.full_name.split(' ')[0] : 'User';
+    profile?.full_name ? profile.full_name.split(" ")[0] : "User";
 
   /* ---------------- LOGOUT ---------------- */
 
@@ -119,19 +149,19 @@ function App() {
     setTempLearnings([]);
     setTimeout(() => {
       setIsLoggingOut(false);
-      setView('welcome');
+      setView("welcome");
     }, 2000);
   };
 
   /* ---------------- TEMP LEARNINGS ---------------- */
 
   const handleTemporaryAdd = (learning: any) => {
-    setTempLearnings(prev => [learning, ...prev]);
+    setTempLearnings((prev) => [learning, ...prev]);
   };
 
   const handleTemporaryUpdate = (updatedLearning: any) => {
-    setTempLearnings(prev =>
-      prev.map(l => l.id === updatedLearning.id ? updatedLearning : l)
+    setTempLearnings((prev) =>
+      prev.map((l) => (l.id === updatedLearning.id ? updatedLearning : l)),
     );
   };
 
@@ -145,13 +175,15 @@ function App() {
   /* ---------------- LOGIN ---------------- */
 
   const handleLoginClick = () => {
-    if (view === 'welcome') setView('dashboard');
+    if (view === "welcome") setView("dashboard");
     setShowReminderMethodModal(true);
   };
 
   const handleAuthSuccess = async () => {
     setShowAuthModal(false);
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) await migrateTempLearnings(user.id);
   };
 
@@ -160,7 +192,7 @@ function App() {
   const migrateTempLearnings = async (userId: string) => {
     if (tempLearnings.length === 0) return;
 
-    const learningsToInsert = tempLearnings.map(tl => ({
+    const learningsToInsert = tempLearnings.map((tl) => ({
       user_id: userId,
       title: tl.title,
       content: tl.content,
@@ -169,10 +201,10 @@ function App() {
       interval_index: 0,
       last_reviewed_at: new Date().toISOString(),
       next_review_at: new Date(Date.now() + 86400000).toISOString(),
-      created_at: tl.created_at
+      created_at: tl.created_at,
     }));
 
-    await supabase.from('learnings').insert(learningsToInsert);
+    await supabase.from("learnings").insert(learningsToInsert);
     setTempLearnings([]);
     setLastDbUpdate(Date.now());
   };
@@ -182,14 +214,14 @@ function App() {
   const handleOpenTerms = () => {
     setShowAuthModal(false);
     setShowReminderMethodModal(false);
-    setView('terms');
+    setView("terms");
     window.scrollTo(0, 0);
   };
 
   const handleOpenPrivacy = () => {
     setShowAuthModal(false);
     setShowReminderMethodModal(false);
-    setView('privacy');
+    setView("privacy");
     window.scrollTo(0, 0);
   };
 
@@ -207,64 +239,69 @@ function App() {
       <div className="fixed inset-0 bg-white dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="text-4xl mb-4">👋</div>
-          <h1 className="text-xl font-bold dark:text-white">You’ve been logged out.</h1>
+          <h1 className="text-xl font-bold dark:text-white">
+            You’ve been logged out.
+          </h1>
         </div>
       </div>
     );
 
   /* ---------------- LEGAL PAGES ---------------- */
 
-  if (view === 'terms') return <Terms onBack={() => setView('dashboard')} />;
-  if (view === 'privacy') return <Privacy onBack={() => setView('dashboard')} />;
+  if (view === "terms") return <Terms onBack={() => setView("dashboard")} />;
+  if (view === "privacy")
+    return <Privacy onBack={() => setView("dashboard")} />;
 
   /* ---------------- MAIN ---------------- */
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col relative pb-24">
-
       <header className="bg-white dark:bg-gray-800 px-4 py-4 flex justify-between items-center shadow-sm sticky top-0 z-30">
         <button
-          onClick={() => setView('dashboard')}
+          onClick={() => setView("dashboard")}
           className="font-bold text-xl"
         >
-<img
-      src={Logo}  
-      alt="LoopRecall"
-      className="h-14 md:h-14 lg:h-16 w-auto object-contain block "
-    />        </button>
+          <img
+            src={Logo}
+            alt="LoopRecall"
+            className="h-14 md:h-14 lg:h-16 w-auto object-contain block "
+          />{" "}
+        </button>
 
         <button
-          onClick={() => user ? setShowProfileMenu(!showProfileMenu) : handleLoginClick()}
-          className="text-sm font-semibold text-gray-600 dark:text-gray-300"
+          onClick={() =>
+            user ? setShowProfileMenu(!showProfileMenu) : handleLoginClick()
+          }
+          className="text-xl font-semibold text-gray-600 dark:text-gray-300"
         >
-          {user ? getFirstName() : 'Login'}
+          {user ? getFirstName() : "LogIn"}
         </button>
       </header>
 
       <main className="flex-1">
-        {view === 'welcome' && (
+        {view === "welcome" && (
           <Welcome
-            onAddLearning={() => setView('add')}
-            onSkip={() => setView('dashboard')}
+            onAddLearning={() => setView("add")}
+            onSkip={() => setView("dashboard")}
             onLogin={handleLoginClick}
           />
         )}
 
-        {view === 'dashboard' && (
+        {view === "dashboard" && (
           <Dashboard
             user={user}
             profile={profile}
             tempLearnings={tempLearnings}
             lastDbUpdate={lastDbUpdate}
             onLogin={handleLoginClick}
-            onAddLearning={() => setView('add')}
+            onAddLearning={() => setView("add")}
           />
         )}
 
-        {view === 'add' && (
+        {view === "add" && (
           <AddLearning
             onSave={triggerDbRefresh}
-            onCancel={() => setView('dashboard')}
+            onCancel={() => setView("dashboard")}
             onTemporarySave={handleTemporaryAdd}
             onTemporaryUpdate={handleTemporaryUpdate}
             tempLearnings={tempLearnings}
@@ -272,25 +309,25 @@ function App() {
           />
         )}
 
-        {view === 'all-learnings' && (
+        {view === "all-learnings" && (
           <AllLearnings
-            onBack={() => setView('dashboard')}
+            onBack={() => setView("dashboard")}
             tempLearnings={tempLearnings}
             lastDbUpdate={lastDbUpdate}
             activeFilter={activeFilter}
           />
         )}
 
-        {view === 'knowledge-health' && (
+        {view === "knowledge-health" && (
           <KnowledgeHealth
-            onBack={() => setView('dashboard')}
+            onBack={() => setView("dashboard")}
             tempLearnings={tempLearnings}
           />
         )}
 
-        {view === 'settings' && (
+        {view === "settings" && (
           <Settings
-            onBack={() => setView('dashboard')}
+            onBack={() => setView("dashboard")}
             onSignOut={() => setShowLogoutConfirm(true)}
             onTermsClick={handleOpenTerms}
             onPrivacyClick={handleOpenPrivacy}
@@ -301,7 +338,7 @@ function App() {
       {/* Floating Add Button */}
       <div className="fixed bottom-6 right-6">
         <button
-          onClick={() => setView('add')}
+          onClick={() => setView("add")}
           className="bg-teal-600 text-white w-14 h-14 rounded-full shadow-lg text-3xl flex items-center justify-center"
         >
           +
